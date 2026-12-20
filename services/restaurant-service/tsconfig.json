@@ -1,0 +1,4 @@
+{ "compilerOptions": { "module": "commonjs", "target": "ES2021", "outDir": "./dist", "baseUrl": "./",
+  "declaration": false, "removeComments": true, "emitDecoratorMetadata": true, "experimentalDecorators": true,
+  "esModuleInterop": true, "skipLibCheck": true, "strict": false, "incremental": true },
+  "include": ["src"] }

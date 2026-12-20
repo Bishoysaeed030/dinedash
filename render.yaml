@@ -1,0 +1,202 @@
+# Render Blueprint for DineDash (13 Docker web services). Deploy: Render dashboard > New > Blueprint > pick this repo.
+# Shared secrets (JWT_SECRET, SERVICE_API_KEY, WEBHOOK_SECRET) are generated once by Render and shared by every service.
+# Variables marked sync:false (MongoDB URIs, admin password, SERVICE_TOKEN) are entered by hand in the dashboard. Never commit them.
+# Service URLs assume these service names are free; if Render says a name is taken, change the suffix everywhere (find "-cs425").
+envVarGroups:
+  - name: dinedash-shared
+    envVars:
+      - key: JWT_SECRET
+        generateValue: true
+      - key: SERVICE_API_KEY
+        generateValue: true
+      - key: WEBHOOK_SECRET
+        generateValue: true
+services:
+  - type: web
+    name: dinedash-auth-cs425
+    runtime: docker
+    plan: free
+    rootDir: auth-service
+    dockerfilePath: ./Dockerfile
+    envVars:
+      - fromGroup: dinedash-shared
+      - key: MONGODB_URI
+        sync: false
+      - key: ADMIN_EMAIL
+        sync: false
+      - key: ADMIN_PASSWORD
+        sync: false
+  - type: web
+    name: dinedash-restaurant-cs425
+    runtime: docker
+    plan: free
+    rootDir: services/restaurant-service
+    dockerfilePath: ./Dockerfile
+    envVars:
+      - fromGroup: dinedash-shared
+      - key: MONGO_URI
+        sync: false
+  - type: web
+    name: dinedash-menu-cs425
+    runtime: docker
+    plan: free
+    rootDir: services/menu-service
+    dockerfilePath: ./Dockerfile
+    envVars:
+      - fromGroup: dinedash-shared
+      - key: MONGO_URI
+        sync: false
+      - key: RESTAURANT_SERVICE_URL
+        value: https://dinedash-restaurant-cs425.onrender.com
+  - type: web
+    name: dinedash-cart-cs425
+    runtime: docker
+    plan: free
+    rootDir: services/cart-service
+    dockerfilePath: ./Dockerfile
+    envVars:
+      - fromGroup: dinedash-shared
+      - key: MONGO_URI
+        sync: false
+      - key: MENU_SERVICE_URL
+        value: https://dinedash-menu-cs425.onrender.com
+  - type: web
+    name: dinedash-order-cs425
+    runtime: docker
+    plan: free
+    rootDir: services/order-service
+    dockerfilePath: ./Dockerfile
+    envVars:
+      - fromGroup: dinedash-shared
+      - key: MONGO_URI
+        sync: false
+      - key: MENU_SERVICE_URL
+        value: https://dinedash-menu-cs425.onrender.com
+      - key: PROMOTION_SERVICE_URL
+        value: https://dinedash-promotion-cs425.onrender.com
+      - key: DELIVERY_SERVICE_URL
+        value: https://dinedash-delivery-cs425.onrender.com
+      - key: REVIEW_SERVICE_WEBHOOK_URL
+        value: https://dinedash-review-cs425.onrender.com/api/webhooks/orders
+      - key: PROMOTION_SERVICE_WEBHOOK_URL
+        value: https://dinedash-promotion-cs425.onrender.com/api/webhooks/orders
+  - type: web
+    name: dinedash-reservation-cs425
+    runtime: docker
+    plan: free
+    rootDir: services/reservation-service
+    dockerfilePath: ./Dockerfile
+    envVars:
+      - fromGroup: dinedash-shared
+      - key: MONGODB_URI
+        sync: false
+      - key: SERVICE_TOKEN
+        sync: false
+      - key: RESTAURANT_SERVICE_URL
+        value: https://dinedash-restaurant-cs425.onrender.com
+      - key: TABLE_SERVICE_URL
+        value: https://dinedash-table-cs425.onrender.com
+      - key: ORDER_SERVICE_URL
+        value: https://dinedash-order-cs425.onrender.com
+  - type: web
+    name: dinedash-table-cs425
+    runtime: docker
+    plan: free
+    rootDir: services/table-service
+    dockerfilePath: ./Dockerfile
+    envVars:
+      - fromGroup: dinedash-shared
+      - key: MONGODB_URI
+        sync: false
+  - type: web
+    name: dinedash-delivery-cs425
+    runtime: docker
+    plan: free
+    rootDir: services/delivery-service
+    dockerfilePath: ./Dockerfile
+    envVars:
+      - fromGroup: dinedash-shared
+      - key: MONGODB_URI
+        sync: false
+      - key: DRIVER_SERVICE_URL
+        value: https://dinedash-driver-cs425.onrender.com
+      - key: ORDER_SERVICE_URL
+        value: https://dinedash-order-cs425.onrender.com
+  - type: web
+    name: dinedash-driver-cs425
+    runtime: docker
+    plan: free
+    rootDir: services/driver-service
+    dockerfilePath: ./Dockerfile
+    envVars:
+      - fromGroup: dinedash-shared
+      - key: MONGODB_URI
+        sync: false
+  - type: web
+    name: dinedash-review-cs425
+    runtime: docker
+    plan: free
+    rootDir: services/review-service
+    dockerfilePath: ./Dockerfile
+    envVars:
+      - fromGroup: dinedash-shared
+      - key: MONGODB_URI
+        sync: false
+      - key: ORDER_SERVICE_URL
+        value: https://dinedash-order-cs425.onrender.com
+      - key: CORS_ORIGINS
+        value: https://dinedash-frontend-cs425.onrender.com
+  - type: web
+    name: dinedash-promotion-cs425
+    runtime: docker
+    plan: free
+    rootDir: services/promotion-service
+    dockerfilePath: ./Dockerfile
+    envVars:
+      - fromGroup: dinedash-shared
+      - key: MONGODB_URI
+        sync: false
+      - key: CORS_ORIGINS
+        value: https://dinedash-frontend-cs425.onrender.com
+  - type: web
+    name: dinedash-gateway-cs425
+    runtime: docker
+    plan: free
+    rootDir: api-gateway
+    dockerfilePath: ./Dockerfile
+    envVars:
+      - key: RESTAURANT_SERVICE_URL
+        value: https://dinedash-restaurant-cs425.onrender.com
+      - key: MENU_SERVICE_URL
+        value: https://dinedash-menu-cs425.onrender.com
+      - key: CART_SERVICE_URL
+        value: https://dinedash-cart-cs425.onrender.com
+      - key: ORDER_SERVICE_URL
+        value: https://dinedash-order-cs425.onrender.com
+      - key: RESERVATION_SERVICE_URL
+        value: https://dinedash-reservation-cs425.onrender.com
+      - key: TABLE_SERVICE_URL
+        value: https://dinedash-table-cs425.onrender.com
+      - key: DELIVERY_SERVICE_URL
+        value: https://dinedash-delivery-cs425.onrender.com
+      - key: DRIVER_SERVICE_URL
+        value: https://dinedash-driver-cs425.onrender.com
+      - key: REVIEW_SERVICE_URL
+        value: https://dinedash-review-cs425.onrender.com
+      - key: PROMOTION_SERVICE_URL
+        value: https://dinedash-promotion-cs425.onrender.com
+      - key: AUTH_SERVICE_URL
+        value: https://dinedash-auth-cs425.onrender.com
+  - type: web
+    name: dinedash-frontend-cs425
+    runtime: docker
+    plan: free
+    rootDir: frontend
+    dockerfilePath: ./Dockerfile
+    envVars:
+      - key: NEXT_PUBLIC_API_URL
+        value: https://dinedash-gateway-cs425.onrender.com/api
+      - key: API_URL
+        value: https://dinedash-gateway-cs425.onrender.com/api
+      - key: NEXT_PUBLIC_API_ORIGIN
+        value: https://dinedash-gateway-cs425.onrender.com
