@@ -95,7 +95,7 @@ export default function AdminOperations() {
 
   return (
     <>
-      <h1>Admin operations <span className="tag">CSR</span></h1>
+      <h1>Admin operations</h1>
       <p className="muted small">Confirm orders, run deliveries, manage reservations and tables. Changes are sent to the services through the API gateway.</p>
       <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', margin: '12px 0' }}>
         {TABS.map((t) => (

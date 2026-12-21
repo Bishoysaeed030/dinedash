@@ -12,7 +12,7 @@ const steps = [
 export default function HowReservationsWork() {
   return (
     <div className="container">
-      <h1>How reservations work <span className="tag">SSG</span></h1>
+      <h1>How reservations work</h1>
       <p className="sub">Booking a table takes a few taps. Here is what happens behind the scenes.</p>
       <div className="panel" style={{ marginTop: 24 }}>
         {steps.map(([title, text], i) => (

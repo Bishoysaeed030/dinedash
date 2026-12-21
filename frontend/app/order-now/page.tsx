@@ -36,7 +36,7 @@ export default async function OrderNowPage() {
   const sections = await getSections();
   return (
     <>
-      <h1>Order now <span className="tag">ISR · 60s</span></h1>
+      <h1>Order now</h1>
       <p className="sub">Popular dishes from restaurants that are open. Add what you want, then check out from your cart.</p>
       {sections.length === 0 && <div className="note" style={{ marginTop: 24 }}>No dishes to show yet. Restaurants and menus will appear here as soon as they are added.</div>}
       {sections.map(({ restaurant, items }) => (

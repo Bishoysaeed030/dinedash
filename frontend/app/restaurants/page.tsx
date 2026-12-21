@@ -20,7 +20,7 @@ export default async function RestaurantsPage() {
     <>
       <div className="section-head">
         <div>
-          <h1 style={{ marginBottom: 6 }}>Restaurants <span className="tag">ISR · 30s</span></h1>
+          <h1 style={{ marginBottom: 6 }}>Restaurants</h1>
           <p className="muted" style={{ margin: 0 }}>{restaurants.length} place{restaurants.length === 1 ? '' : 's'} to order from or book.</p>
         </div>
       </div>

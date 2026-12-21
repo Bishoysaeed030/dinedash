@@ -16,7 +16,7 @@ export default async function DriversPage() {
   const drivers = await getDrivers();
   return (
     <>
-      <h1>Drivers <span className="tag">ISR · 60s</span></h1>
+      <h1>Drivers</h1>
       <p className="sub">Our delivery drivers and who is free right now. Refreshed in the background every minute.</p>
       <table>
         <thead>

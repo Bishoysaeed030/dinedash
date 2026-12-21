@@ -28,7 +28,7 @@ export default async function ReceiptPage({ params }: { params: { id: string } }
   if (!order) {
     return (
       <div className="container">
-        <h1>Receipt <span className="tag">SSR</span></h1>
+        <h1>Receipt</h1>
         <div className="note">{error}</div>
         <p style={{ marginTop: 18 }}><Link href="/orders">Back to my orders</Link></p>
       </div>
@@ -38,7 +38,7 @@ export default async function ReceiptPage({ params }: { params: { id: string } }
   return (
     <div className="container">
       <div className="row">
-        <h1>Receipt <span className="tag">SSR</span></h1>
+        <h1>Receipt</h1>
         <span className="status-badge">{order.status.toUpperCase()}</span>
       </div>
       <section className="section-card">

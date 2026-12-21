@@ -31,24 +31,6 @@ export default async function Home() {
             <Link href="/reservations" className="btn lg ghost">Book a table</Link>
           </div>
         </div>
-
-        <aside className="ticket" aria-label="Example of a live order">
-          <div className="ticket-head">
-            <strong>Order #4F2A91</strong>
-            <span className="status-badge" style={{ color: '#7a5200' }}>PREPARING</span>
-          </div>
-          <div className="ticket-items">
-            <div><span>2 × Koshary large</span><span>120 EGP</span></div>
-            <div><span>1 × Grilled kofta plate</span><span>185 EGP</span></div>
-            <div><span>Delivery</span><span>25 EGP</span></div>
-          </div>
-          <div className="ticket-track">
-            <div className="done">Order confirmed</div>
-            <div className="now">Kitchen is preparing your food</div>
-            <div>On the way</div>
-            <div>Delivered</div>
-          </div>
-        </aside>
       </section>
 
       <nav className="paths" aria-label="What would you like to do">

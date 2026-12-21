@@ -22,7 +22,7 @@ export default async function DeliveriesPage() {
   const { items, error } = await getDeliveries();
   return (
     <>
-      <h1>Deliveries <span className="tag">SSR</span></h1>
+      <h1>Deliveries</h1>
       <p className="sub">Every delivery in the system, rendered on the server for each request so it is always current.</p>
       {error && <div className="note" style={{ margin: '16px 0' }}>{error}</div>}
       <table>

@@ -64,7 +64,7 @@ export default function TrackPage() {
 
   return (
     <>
-      <h1>Track a delivery <span className="tag">CSR · SSE</span></h1>
+      <h1>Track a delivery</h1>
       <p className="sub">Paste your delivery ID to follow it live. The page listens to Server-Sent Events, so it updates without refreshing.</p>
       <div className="row" style={{ justifyContent: 'flex-start', margin: '18px 0' }}>
         <input

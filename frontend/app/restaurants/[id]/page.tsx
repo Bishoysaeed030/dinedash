@@ -27,7 +27,7 @@ export default async function RestaurantPage({ params }: { params: { id: string 
     <>
       <header className="rest-head">
         <div style={{ position: 'relative', zIndex: 1 }}>
-          <h1>{restaurant.name} <span className="tag">SSR</span></h1>
+          <h1>{restaurant.name}</h1>
           <p className="muted" style={{ marginBottom: 10 }}>
             {restaurant.cuisine} · {restaurant.openingHours} · <span className={`badge ${restaurant.isOpen ? 'open' : 'closed'}`}>{restaurant.isOpen ? 'Open now' : 'Closed'}</span>
           </p>

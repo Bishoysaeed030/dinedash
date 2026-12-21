@@ -9,7 +9,7 @@ export default function LivePage() {
   const sorted = [...items].sort((a, b) => a.name.localeCompare(b.name));
   return (
     <>
-      <h1>Live restaurants <span className="tag">CSR · short polling</span></h1>
+      <h1>Live restaurants</h1>
       <div className="live">
         <span className={`dot ${lastSync ? '' : 'waiting'}`} />
         <span>

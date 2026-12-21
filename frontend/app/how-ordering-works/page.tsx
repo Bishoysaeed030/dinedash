@@ -12,7 +12,7 @@ const steps = [
 export default function HowOrderingWorks() {
   return (
     <div className="container">
-      <h1>How ordering works <span className="tag">SSG</span></h1>
+      <h1>How ordering works</h1>
       <p className="sub">From cart to doorstep in five steps. An order can be cancelled while it is still pending.</p>
       <div className="panel" style={{ marginTop: 24 }}>
         {steps.map(([title, text], i) => (

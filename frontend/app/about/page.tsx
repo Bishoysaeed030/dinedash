@@ -10,7 +10,7 @@ const parts = [
 export default function About() {
   return (
     <div className="container">
-      <h1>About DineDash <span className="tag">SSG</span></h1>
+      <h1>About DineDash</h1>
       <p className="sub">
         DineDash is a restaurant ordering, delivery and reservation platform built with NestJS microservices, MongoDB and Next.js.
       </p>

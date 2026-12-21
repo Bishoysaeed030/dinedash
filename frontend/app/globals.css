@@ -229,7 +229,7 @@ tr:last-child td { border-bottom: 0; }
 .step.done { background: var(--pistachio); color: #fff; }
 
 /* ---------- Home ---------- */
-.hero { display: grid; grid-template-columns: 1.15fr .85fr; gap: 56px; align-items: center; padding: 28px 0 56px; }
+.hero { display: grid; grid-template-columns: 1fr; align-items: center; padding: 28px 0 56px; }
 .hero h1 { font-size: clamp(2.6rem, 6vw, 4.6rem); font-weight: 800; letter-spacing: -.04em; line-height: 1.02; margin-bottom: .35em; }
 .hero h1 em { font-style: normal; color: var(--brand); }
 .hero .lead { font-size: 1.18rem; color: var(--ink-2); max-width: 48ch; margin-bottom: 1.6em; }

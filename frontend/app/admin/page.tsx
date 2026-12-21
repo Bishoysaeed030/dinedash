@@ -71,7 +71,7 @@ export default function AdminPage() {
 
   return (
     <>
-      <h1>Admin <span className="tag">CSR</span></h1>
+      <h1>Admin</h1>
       <p><a href="/admin/operations">Manage orders, deliveries, reservations and tables &rarr;</a></p>
       <div className="panel">
         <h3>Admin access</h3>
