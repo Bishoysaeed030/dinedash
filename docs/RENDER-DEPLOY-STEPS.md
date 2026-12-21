@@ -1,3 +1,5 @@
+> **Update:** the project is deployed with the *merged-container* method (4 backend containers + 1 frontend on Render free tier, no card needed). See `docs/PROJECT-DOCUMENTATION.md` section 7 and `deploy/README.md` for the live URLs. The Blueprint steps below are the alternative (13 separate services) and need a card-verified Render account.
+
 # Deploying DineDash on Render + MongoDB Atlas
 
 Planned public URLs (from `render.yaml`; change the `-cs425` suffix everywhere if Render says a name is taken):

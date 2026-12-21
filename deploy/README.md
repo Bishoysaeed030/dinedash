@@ -15,3 +15,13 @@ variables as `PREFIX__NAME` (for example `CART__MONGO_URI` becomes `MONGO_URI` f
 (`JWT_SECRET`, `SERVICE_API_KEY`, `WEBHOOK_SECRET`) are unprefixed. The frontend is deployed separately (Vercel).
 `start-bundle.sh` starts the services; `router.js` is a small dependency-free path router that also streams SSE and
 forwards WebSocket upgrades.
+
+## Live deployment (Render, free tier)
+
+- Frontend: https://dinedash-frontend-1vt0.onrender.com
+- Gateway/core: https://dinedash-pwz4.onrender.com
+- Orders: https://dinedash-orders.onrender.com
+- Booking: https://dinedash-booking.onrender.com
+- Delivery: https://dinedash-delivery.onrender.com
+
+Free instances sleep when idle; open each URL about a minute before a demo.
