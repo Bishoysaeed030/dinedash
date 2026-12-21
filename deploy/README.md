@@ -12,7 +12,7 @@ choose what a container runs, so four containers cover the whole backend:
 
 Variables: `SERVICES=dir:port:PREFIX,...`, `ROUTES=/path=port,...`, `GATEWAY=1` (gateway instead of router), and per-service
 variables as `PREFIX__NAME` (for example `CART__MONGO_URI` becomes `MONGO_URI` for the cart service only). Shared variables
-(`JWT_SECRET`, `SERVICE_API_KEY`, `WEBHOOK_SECRET`) are unprefixed. The frontend is deployed separately (Vercel).
+(`JWT_SECRET`, `SERVICE_API_KEY`, `WEBHOOK_SECRET`) are unprefixed. The frontend is deployed as its own container (Render).
 `start-bundle.sh` starts the services; `router.js` is a small dependency-free path router that also streams SSE and
 forwards WebSocket upgrades.
 
