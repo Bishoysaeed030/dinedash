@@ -181,6 +181,12 @@ export class OrderService {
         return order;
     }
 
+    async getAllOrders(status?: string) {
+        const filter: Record<string, unknown> = {};
+        if (status) filter.status = status;
+        return this.orderModel.find(filter).sort({ createdAt: -1 }).limit(200).exec();
+    }
+
     async getUserOrders(userId: string) {
         return this.orderModel
             .find({ userId })

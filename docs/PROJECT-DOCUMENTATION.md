@@ -418,7 +418,10 @@ container; driver assignment and `picked_up -> on_the_way -> delivered`; order a
 webhook; table reservation (service token); SSE stream, Socket.IO handshake over polling and WebSocket; all 10 checked frontend
 pages return HTTP 200.
 
+### Admin screens
+`/admin` creates, edits, opens/closes and deletes restaurants and menu items. `/admin/operations` lets an admin confirm or cancel orders (`GET /api/orders` is admin-only), assign drivers and move deliveries to delivered, change reservation status, and add or delete tables. `/admin/engagement` moderates reviews and manages coupons. Tested in the browser on the local stack: order confirmed -> delivery created -> driver assigned -> delivered -> order completed.
+
 ## 8. Known limitations
-- Admin pages and driver UI were not exercised in the browser.
+- The driver-side UI (a driver changing their own delivery status) was not exercised in the browser; admins run deliveries from `/admin/operations`.
 - Free-tier containers sleep when idle (first request after sleep takes about a minute).
 - The service token for Reservation is created once per environment.

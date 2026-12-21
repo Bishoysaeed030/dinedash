@@ -30,6 +30,7 @@ const more = [
 const adminLinks = [
   { href: '/admin', label: 'Admin: restaurants & menu' },
   { href: '/admin/engagement', label: 'Admin: reviews & coupons' },
+  { href: '/admin/operations', label: 'Admin: orders, deliveries & tables' },
   { href: '/deliveries', label: 'Admin: deliveries' },
 ];
 

@@ -1,6 +1,6 @@
 'use client';
-import { FormEvent, useCallback, useEffect, useState } from 'react';
-import { MENU_API, RESTAURANT_API, Restaurant, errorMessage } from '../../lib/api';
+import { FormEvent, Fragment, useCallback, useEffect, useState } from 'react';
+import { MENU_API, MenuItem, RESTAURANT_API, Restaurant, errorMessage } from '../../lib/api';
 
 const clean = (o: Record<string, any>) => Object.fromEntries(Object.entries(o).filter(([, v]) => v !== '' && v != null));
 
@@ -8,6 +8,10 @@ export default function AdminPage() {
   const [token, setToken] = useState('');
   const [restaurants, setRestaurants] = useState<Restaurant[]>([]);
   const [msg, setMsg] = useState<{ text: string; ok: boolean } | null>(null);
+  const [editing, setEditing] = useState<string | null>(null);
+  const [menuFor, setMenuFor] = useState('');
+  const [items, setItems] = useState<MenuItem[]>([]);
+  const [editItem, setEditItem] = useState<string | null>(null);
 
   useEffect(() => setToken(localStorage.getItem('dinedash_token') || sessionStorage.getItem('dd_token') || ''), []);
 
@@ -16,6 +20,14 @@ export default function AdminPage() {
     setRestaurants((await res.json()).data || []);
   }, []);
   useEffect(() => { load().catch(() => setMsg({ text: 'Could not load restaurants', ok: false })); }, [load]);
+
+  const loadMenu = useCallback(async (id: string) => {
+    if (!id) return setItems([]);
+    const res = await fetch(`${MENU_API}/restaurants/${id}/menu`, { cache: 'no-store' });
+    const j = await res.json();
+    setItems(j.data || []);
+  }, []);
+  useEffect(() => { loadMenu(menuFor).catch(() => setItems([])); }, [menuFor, loadMenu]);
 
   async function call(url: string, method: string, body?: unknown) {
     const res = await fetch(url, {
@@ -29,7 +41,7 @@ export default function AdminPage() {
   }
 
   async function run(action: () => Promise<unknown>, success: string) {
-    try { await action(); setMsg({ text: success, ok: true }); await load(); }
+    try { await action(); setMsg({ text: success, ok: true }); await load(); await loadMenu(menuFor); }
     catch (e: any) { setMsg({ text: e.message, ok: false }); }
   }
 
@@ -47,9 +59,20 @@ export default function AdminPage() {
     run(() => call(`${MENU_API}/menu-items`, 'POST', clean({ ...data, price: Number(data.price) })), 'Menu item created').then(() => el.reset());
   };
 
+  const saveRestaurant = (e: FormEvent<HTMLFormElement>, id: string) => {
+    const { data } = form(e);
+    run(() => call(`${RESTAURANT_API}/restaurants/${id}`, 'PATCH', clean(data)), 'Restaurant updated').then(() => setEditing(null));
+  };
+  const saveItem = (e: FormEvent<HTMLFormElement>, id: string) => {
+    const { data } = form(e);
+    const body = clean({ ...data, price: data.price === '' ? undefined : Number(data.price) });
+    run(() => call(`${MENU_API}/menu-items/${id}`, 'PATCH', { ...body, isAvailable: data.isAvailable === 'on' }), 'Menu item updated').then(() => setEditItem(null));
+  };
+
   return (
     <>
       <h1>Admin <span className="tag">CSR</span></h1>
+      <p><a href="/admin/operations">Manage orders, deliveries, reservations and tables &rarr;</a></p>
       <div className="panel">
         <h3>Admin access</h3>
         <p className="muted small">{token ? 'Using the token from your login. You can replace it below.' : 'Log in as an admin, or paste a JWT with role "admin".'}</p>
@@ -92,10 +115,12 @@ export default function AdminPage() {
           <thead><tr><th>Name</th><th>Cuisine</th><th>Status</th><th /></tr></thead>
           <tbody>
             {restaurants.map((r) => (
-              <tr key={r._id}>
+              <Fragment key={r._id}>
+              <tr>
                 <td>{r.name}</td><td>{r.cuisine}</td>
                 <td><span className={`badge ${r.isOpen ? 'open' : 'closed'}`}>{r.isOpen ? 'Open' : 'Closed'}</span></td>
                 <td>
+                  <button className="secondary small" onClick={() => setEditing(editing === r._id ? null : r._id)}>{editing === r._id ? 'Close editor' : 'Edit'}</button>{' '}
                   <button className="secondary small" onClick={() => run(() => call(`${RESTAURANT_API}/restaurants/${r._id}`, 'PATCH', { isOpen: !r.isOpen }), 'Status updated')}>
                     {r.isOpen ? 'Close' : 'Open'}
                   </button>{' '}
@@ -104,9 +129,67 @@ export default function AdminPage() {
                   </button>
                 </td>
               </tr>
+              {editing === r._id && (
+                <tr>
+                  <td colSpan={4}>
+                    <form className="form" onSubmit={(e) => saveRestaurant(e, r._id)}>
+                      <input name="name" defaultValue={r.name} placeholder="Name" required />
+                      <input name="cuisine" defaultValue={r.cuisine} placeholder="Cuisine" required />
+                      <input name="address" defaultValue={r.address} placeholder="Address" required />
+                      <input name="openingHours" defaultValue={r.openingHours} placeholder="Hours" />
+                      <input name="phone" defaultValue={r.phone} placeholder="Phone" />
+                      <input name="imageUrl" defaultValue={r.imageUrl} placeholder="Image URL" />
+                      <button type="submit">Save changes</button>
+                    </form>
+                  </td>
+                </tr>
+              )}
+              </Fragment>
             ))}
           </tbody>
         </table>
+      </div>
+
+      <div className="panel">
+        <h3>Edit or remove menu items</h3>
+        <select value={menuFor} onChange={(e) => { setMenuFor(e.target.value); setEditItem(null); }}>
+          <option value="">Choose a restaurant...</option>
+          {restaurants.map((r) => <option key={r._id} value={r._id}>{r.name}</option>)}
+        </select>
+        {menuFor && items.length === 0 && <p className="muted">This restaurant has no menu items yet.</p>}
+        {items.length > 0 && (
+          <table>
+            <thead><tr><th>Dish</th><th>Category</th><th>Price</th><th>Available</th><th /></tr></thead>
+            <tbody>
+              {items.map((m) => (
+                <Fragment key={m._id}>
+                  <tr>
+                    <td>{m.name}</td><td>{m.category}</td><td>{m.price} EGP</td>
+                    <td><span className={`badge ${m.isAvailable ? 'open' : 'closed'}`}>{m.isAvailable ? 'Yes' : 'No'}</span></td>
+                    <td>
+                      <button className="secondary small" onClick={() => setEditItem(editItem === m._id ? null : m._id)}>{editItem === m._id ? 'Close editor' : 'Edit'}</button>{' '}
+                      <button className="danger small" onClick={() => confirm(`Delete ${m.name}?`) && run(() => call(`${MENU_API}/menu-items/${m._id}`, 'DELETE'), 'Menu item deleted')}>Delete</button>
+                    </td>
+                  </tr>
+                  {editItem === m._id && (
+                    <tr>
+                      <td colSpan={5}>
+                        <form className="form" onSubmit={(e) => saveItem(e, m._id)}>
+                          <input name="name" defaultValue={m.name} placeholder="Dish name" required />
+                          <input name="category" defaultValue={m.category} placeholder="Category" required />
+                          <input name="price" type="number" min="0" step="0.5" defaultValue={m.price} placeholder="Price" required />
+                          <input name="description" defaultValue={m.description} placeholder="Description" />
+                          <label className="small"><input type="checkbox" name="isAvailable" defaultChecked={m.isAvailable} /> Available</label>
+                          <button type="submit">Save changes</button>
+                        </form>
+                      </td>
+                    </tr>
+                  )}
+                </Fragment>
+              ))}
+            </tbody>
+          </table>
+        )}
       </div>
     </>
   );

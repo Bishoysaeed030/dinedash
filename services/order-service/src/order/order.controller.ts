@@ -5,6 +5,7 @@ import {
     Patch,
     Param,
     Body,
+    Query,
     Req,
     UseGuards,
     ForbiddenException,
@@ -28,6 +29,14 @@ export class OrderController {
         const user = req.user;
         if (!user?.sub || user.role === 'service') throw new ForbiddenException('Customer account required');
         return this.orderService.createOrder({ ...dto, userId: String(user.sub) }, req.headers.authorization);
+    }
+
+    // Admin: list every order (newest first), optionally filtered by ?status=
+    @Get()
+    @UseGuards(JwtAuthGuard)
+    getAllOrders(@Query('status') status: string | undefined, @Req() req: any) {
+        if (req.user?.role !== 'admin') throw new ForbiddenException('Only admin can list all orders');
+        return this.orderService.getAllOrders(status);
     }
 
     // Get all orders for a user

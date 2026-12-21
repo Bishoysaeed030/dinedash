@@ -8,7 +8,7 @@ import { ServiceKeyGuard } from '../common/service-key.guard';
 
 describe('OrderController', () => {
   let controller: OrderController;
-  const service = { createOrder: jest.fn(), updateOrderStatus: jest.fn() };
+  const service = { createOrder: jest.fn(), updateOrderStatus: jest.fn(), getAllOrders: jest.fn() };
 
   beforeEach(async () => {
     jest.clearAllMocks();
@@ -35,5 +35,16 @@ describe('OrderController', () => {
 
   it('forbids customers from updating order status', () => {
     expect(() => controller.updateStatus('o1', { status: 'confirmed' } as any, { user: { role: 'customer' } })).toThrow(ForbiddenException);
+  });
+
+  it('lets an admin list all orders with an optional status filter', async () => {
+    (service.getAllOrders as any).mockResolvedValue([{ _id: 'o1' }]);
+    const res = await controller.getAllOrders('pending', { user: { role: 'admin' } });
+    expect(service.getAllOrders).toHaveBeenCalledWith('pending');
+    expect(res).toHaveLength(1);
+  });
+
+  it('forbids customers from listing all orders', () => {
+    expect(() => controller.getAllOrders(undefined, { user: { role: 'customer' } })).toThrow(ForbiddenException);
   });
 });
